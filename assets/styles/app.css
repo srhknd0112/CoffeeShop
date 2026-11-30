@@ -249,3 +249,29 @@ footer p {
     margin: 4px 0;
 }
 
+
+/* ---------- Animation du slider ---------- */
+
+/* On cache toutes les diapositives */
+.slider .slide {
+    display: none;
+}
+
+/* On affiche uniquement la diapositive active */
+.slider .slide.active {
+    display: block;
+    animation: apparition 0.8s ease;
+}
+
+/* Animation de fondu */
+@keyframes apparition {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+

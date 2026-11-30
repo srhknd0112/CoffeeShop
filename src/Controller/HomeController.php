@@ -21,13 +21,14 @@ final class HomeController extends AbstractController
             'best_seller' => true
         ]);
 
-        // On récupère le premier slider de la base de données
-        $slider = $sliderRepository->findOneBy([]);
+        // On récupère tous les sliders
+        $sliders = $sliderRepository->findAll();
 
         // On envoie les données à la page d'accueil
         return $this->render('home/index.html.twig', [
             'produits' => $tendances,
-            'slider' => $slider,
+            'sliders' => $sliders,
         ]);
     }
 }
+

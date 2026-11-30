@@ -51,8 +51,8 @@ class AppFixtures extends Fixture
                 'name' => 'Qualità Oro',
                 'description' => 'Un café équilibré aux notes fruitées.',
                 'price' => 8.90,
-                'note' => 4.5,
-                'family' => 'Arabica',
+                'note' => 18,
+                'family' => 'Fruits jaunes',
                 'country' => 'Italie',
                 'bestSeller' => true,
                 'brand' => 'Lavazza',
@@ -62,8 +62,8 @@ class AppFixtures extends Fixture
                 'name' => 'Espresso Barista',
                 'description' => 'Un café intense avec une belle crema.',
                 'price' => 9.50,
-                'note' => 4.7,
-                'family' => 'Robusta',
+                'note' => 19,
+                'family' => 'Épicée',
                 'country' => 'Italie',
                 'bestSeller' => true,
                 'brand' => 'Lavazza',
@@ -73,8 +73,8 @@ class AppFixtures extends Fixture
                 'name' => 'Classico',
                 'description' => 'Un café doux et équilibré.',
                 'price' => 10.90,
-                'note' => 4.4,
-                'family' => 'Arabica',
+                'note' => 17,
+                'family' => 'Florale',
                 'country' => 'Italie',
                 'bestSeller' => false,
                 'brand' => 'Illy',
@@ -84,8 +84,8 @@ class AppFixtures extends Fixture
                 'name' => 'Intenso',
                 'description' => 'Un café puissant aux arômes persistants.',
                 'price' => 11.50,
-                'note' => 4.6,
-                'family' => 'Mélange',
+                'note' => 18,
+                'family' => 'Boisée',
                 'country' => 'Italie',
                 'bestSeller' => true,
                 'brand' => 'Illy',
@@ -95,8 +95,8 @@ class AppFixtures extends Fixture
                 'name' => 'Lungo',
                 'description' => 'Un café léger idéal pour une dégustation longue.',
                 'price' => 6.90,
-                'note' => 4.2,
-                'family' => 'Arabica',
+                'note' => 16,
+                'family' => 'Fruits rouges',
                 'country' => 'France',
                 'bestSeller' => false,
                 'brand' => 'Carte Noire',
@@ -106,8 +106,8 @@ class AppFixtures extends Fixture
                 'name' => 'Classique Moulu',
                 'description' => 'Un café équilibré pour tous les jours.',
                 'price' => 5.90,
-                'note' => 4.1,
-                'family' => 'Mélange',
+                'note' => 17,
+                'family' => 'Gourmande',
                 'country' => 'France',
                 'bestSeller' => false,
                 'brand' => 'Carte Noire',
@@ -115,29 +115,33 @@ class AppFixtures extends Fixture
             ],
         ];
 
+        // Création ou mise à jour des produits
         foreach ($produits as $donnees) {
 
-            // On vérifie si le produit existe déjà
+            // On recherche le produit par son nom
             $produit = $manager->getRepository(Product::class)
                 ->findOneBy(['name' => $donnees['name']]);
 
+            // Si le produit n'existe pas, on le crée
             if (!$produit) {
                 $produit = new Product();
-
-                $produit->setName($donnees['name']);
-                $produit->setDescription($donnees['description']);
-                $produit->setPrice($donnees['price']);
-                $produit->setNote($donnees['note']);
-                $produit->setFamily($donnees['family']);
-                $produit->setCountry($donnees['country']);
-                $produit->setBestSeller($donnees['bestSeller']);
-
-                // On associe le produit à sa marque et sa catégorie
-                $produit->setBrand($marques[$donnees['brand']]);
-                $produit->setCategory($categories[$donnees['category']]);
-
-                $manager->persist($produit);
             }
+
+            // On renseigne les informations du produit
+            $produit->setName($donnees['name']);
+            $produit->setDescription($donnees['description']);
+            $produit->setPrice($donnees['price']);
+            $produit->setNote($donnees['note']);
+            $produit->setFamily($donnees['family']);
+            $produit->setCountry($donnees['country']);
+            $produit->setBestSeller($donnees['bestSeller']);
+
+            // On associe le produit à sa marque et sa catégorie
+            $produit->setBrand($marques[$donnees['brand']]);
+            $produit->setCategory($categories[$donnees['category']]);
+
+            // On enregistre le produit
+            $manager->persist($produit);
         }
 
         // Création du slider uniquement s'il n'existe pas déjà

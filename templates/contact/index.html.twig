@@ -9,39 +9,40 @@
         <div class="container">
             <h2>Nous contacter</h2>
 
+            {# Affichage des messages de confirmation ou d'erreur #}
+            {% for message in app.flashes('success') %}
+                <p>{{ message }}</p>
+            {% endfor %}
+
+            {% for message in app.flashes('error') %}
+                <p>{{ message }}</p>
+            {% endfor %}
+
+            {# Formulaire envoyé à Symfony #}
             <form class="formulaire"
-                  action="https://formspree.io/f/xwlozjpl"
-                  method="POST"
-                  id="formContact">
+                  action="{{ path('app_contact') }}"
+                  method="POST">
 
-                {# Sujet du mail reçu #}
-                <input type="hidden" name="_subject" value="Nouveau message - Coffee Shop">
-
-                {# Nom obligatoire #}
                 <div class="champ">
                     <label for="nom">Nom</label>
                     <input type="text" id="nom" name="nom" required>
                 </div>
 
-                {# Prénom obligatoire #}
                 <div class="champ">
                     <label for="prenom">Prénom</label>
                     <input type="text" id="prenom" name="prenom" required>
                 </div>
 
-                {# Email facultatif #}
                 <div class="champ">
                     <label for="email">Email</label>
                     <input type="email" id="email" name="email">
                 </div>
 
-                {# Téléphone facultatif #}
                 <div class="champ">
                     <label for="telephone">Téléphone</label>
                     <input type="tel" id="telephone" name="telephone">
                 </div>
 
-                {# Message obligatoire #}
                 <div class="champ">
                     <label for="message">Message</label>
                     <textarea id="message" name="message" rows="5" required></textarea>
@@ -52,29 +53,5 @@
             </form>
         </div>
     </section>
-
-    {# Vérification de l'email et du téléphone #}
-    <script>
-        // On récupère le formulaire
-        const formulaire = document.getElementById('formContact');
-
-        // On vérifie les champs avant l'envoi
-        formulaire.addEventListener('submit', function(event) {
-
-            // On récupère les valeurs
-            const email = document.getElementById('email').value.trim();
-            const telephone = document.getElementById('telephone').value.trim();
-
-            // On vérifie qu'au moins un champ est rempli
-            if (email === '' && telephone === '') {
-
-                // On bloque l'envoi du formulaire
-                event.preventDefault();
-
-                // On affiche un message
-                alert('Veuillez renseigner votre email ou votre numéro de téléphone.');
-            }
-        });
-    </script>
 
 {% endblock %}

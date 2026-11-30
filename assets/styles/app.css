@@ -1,12 +1,13 @@
-body {
-    background-color: skyblue;
-}
+
+/* ---------- Réinitialisation ---------- */
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
+
+/* ---------- Variables ---------- */
 
 :root {
     --fond: #f7f1e8;
@@ -15,6 +16,8 @@ body {
     --accent: #a4532b;
     --gris: #6e6259;
 }
+
+/* ---------- Général ---------- */
 
 body {
     font-family: Arial, Helvetica, sans-serif;
@@ -54,6 +57,7 @@ section h2 {
 }
 
 /* ---------- Navbar ---------- */
+
 header {
     background: var(--clair);
     border-bottom: 1px solid #e6dccd;
@@ -83,6 +87,7 @@ header {
 }
 
 /* ---------- Boutons ---------- */
+
 .btn {
     display: inline-block;
     background: var(--accent);
@@ -99,14 +104,30 @@ header {
 }
 
 /* ---------- Slider ---------- */
+
 .slider {
-    background: linear-gradient(rgba(30, 18, 10, 0.55), rgba(30, 18, 10, 0.55)),
-                url('../images/imagefond.jpg') center / cover no-repeat;
     min-height: 520px;
-    display: flex;
-    align-items: center;
     color: white;
     padding: 0;
+}
+
+/* On cache les diapositives */
+
+.slider .slide {
+    display: none;
+    min-height: 520px;
+    align-items: center;
+    padding: 70px 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* On affiche uniquement la diapositive active */
+
+.slider .slide.active {
+    display: flex;
+    animation: apparition 0.8s ease;
 }
 
 .slider h1 {
@@ -121,7 +142,20 @@ header {
     font-size: 1.1rem;
 }
 
+/* Animation du slider */
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
 /* ---------- A propos ---------- */
+
 .apropos p {
     max-width: 700px;
     margin: 0 auto;
@@ -130,6 +164,7 @@ header {
 }
 
 /* ---------- Cartes produits ---------- */
+
 .grille {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -169,6 +204,7 @@ header {
 }
 
 /* ---------- Témoignages ---------- */
+
 .temoignages {
     background: var(--clair);
 }
@@ -190,6 +226,7 @@ header {
 }
 
 /* ---------- Page produits : filtre ---------- */
+
 .filtre {
     display: flex;
     flex-wrap: wrap;
@@ -209,6 +246,7 @@ header {
 }
 
 /* ---------- Formulaires ---------- */
+
 label {
     font-size: 0.9rem;
     margin-bottom: 4px;
@@ -238,6 +276,7 @@ input, select, textarea {
 }
 
 /* ---------- Footer ---------- */
+
 footer {
     background: var(--brun);
     color: #e8dccb;
@@ -248,30 +287,3 @@ footer {
 footer p {
     margin: 4px 0;
 }
-
-
-/* ---------- Animation du slider ---------- */
-
-/* On cache toutes les diapositives */
-.slider .slide {
-    display: none;
-}
-
-/* On affiche uniquement la diapositive active */
-.slider .slide.active {
-    display: block;
-    animation: apparition 0.8s ease;
-}
-
-/* Animation de fondu */
-@keyframes apparition {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-

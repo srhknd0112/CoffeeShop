@@ -7,34 +7,41 @@
 
     {# ==================== SLIDER ==================== #}
     <section class="slider">
-        <div class="container">
 
-            {# On parcourt tous les sliders de la base de données #}
-            {% for slider in sliders %}
+        {% for slider in sliders %}
 
-                <div class="slide">
+            <div class="slide {% if loop.first %}active{% endif %}"
+                 style="background-image: linear-gradient(rgba(30, 18, 10, 0.55), rgba(30, 18, 10, 0.55)), url('{{ asset(loop.first ? 'images/cafés.jpeg' : 'images/imagefond.jpg') }}');">
+
+                <div class="container">
+
                     <h1>{{ slider.title }}</h1>
                     <p>{{ slider.content }}</p>
 
-                    {# On affiche le bouton s'il existe #}
                     {% if slider.buttonText and slider.buttonLink %}
                         <a href="{{ slider.buttonLink }}" class="btn">
                             {{ slider.buttonText }}
                         </a>
                     {% endif %}
+
                 </div>
 
-            {% else %}
+            </div>
 
-                {# Message affiché si aucun slider n'existe #}
-                <div class="slide">
+        {% else %}
+
+            <div class="slide active"
+                 style="background-image: linear-gradient(rgba(30, 18, 10, 0.55), rgba(30, 18, 10, 0.55)), url('{{ asset('images/cafes.jpeg') }}');">
+
+                <div class="container">
                     <h1>Bienvenue chez Coffee Shop</h1>
                     <p>Découvrez nos cafés.</p>
                 </div>
 
-            {% endfor %}
+            </div>
 
-        </div>
+        {% endfor %}
+
     </section>
 
 
@@ -60,7 +67,6 @@
 
             <div class="grille">
 
-                {# On affiche les produits en meilleure vente #}
                 {% for produit in produits %}
 
                     {{ include('produit/_card.html.twig', {produit: produit}) }}

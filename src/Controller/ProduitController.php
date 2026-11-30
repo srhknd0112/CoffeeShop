@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ProduitController extends AbstractController
 {
     // Route pour afficher la liste des produits
-    #[Route('/produit', name: 'app_produit', methods: ['GET'])]
+    #[Route('/product', name: 'app_produit', methods: ['GET'])]
     public function index(ProductRepository $productRepository): Response
     {
         // On récupère tous les produits dans la base de données

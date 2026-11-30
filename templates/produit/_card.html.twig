@@ -1,9 +1,32 @@
+
+{# Carte d'un produit #}
 <article class="card">
-    <img src="{{ asset('images/' ~ produit.image) }}" alt="{{ produit.nom }}">
     <div class="card-body">
-        <p class="origine">{{ produit.pays }} · {{ produit.marque }}</p>
-        <h3>{{ produit.nom }}</h3>
-        <p>Note : {{ produit.note }}/5</p>
-        <p class="prix">{{ produit.prix }} €</p>
+
+        {# Affiche le pays et la marque #}
+        <p class="origine">
+            {{ produit.country }} · {{ produit.brand.name }}
+        </p>
+
+        {# Affiche le nom du produit #}
+        <h3>{{ produit.name }}</h3>
+
+        {# Affiche la note sur 20 #}
+        <p>Note : {{ produit.note }}/20</p>
+
+        {# Affiche le prix #}
+        <p class="prix">{{ produit.price }} €</p>
+
+        {# Affiche la catégorie #}
+        <p>Catégorie : {{ produit.category.name }}</p>
+
+        {# Affiche la famille aromatique #}
+        <p>Famille : {{ produit.family }}</p>
+
+        {# Affiche si le produit est un best-seller #}
+        {% if produit.bestSeller %}
+            <p>Best-seller</p>
+        {% endif %}
+
     </div>
 </article>

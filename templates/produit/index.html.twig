@@ -1,3 +1,4 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}Nos produits - Coffee Shop{% endblock %}
@@ -6,9 +7,13 @@
 
     <section>
         <div class="container">
+
+            {# Titre de la page #}
             <h2>Nos produits</h2>
 
+            {# Formulaire permettant de filtrer les produits #}
             <form class="filtre" method="get" action="{{ path('app_produit') }}">
+
                 <div>
                     <label for="marque">Marque</label>
                     <select name="marque" id="marque">
@@ -18,6 +23,7 @@
                         <option value="Malongo">Malongo</option>
                     </select>
                 </div>
+
                 <div>
                     <label for="categorie">Catégorie</label>
                     <select name="categorie" id="categorie">
@@ -27,19 +33,31 @@
                         <option value="Capsules">Capsules</option>
                     </select>
                 </div>
+
                 <div>
                     <label for="prix_max">Prix maximum (€)</label>
                     <input type="number" name="prix_max" id="prix_max" min="0">
                 </div>
+
                 <button type="submit" class="btn">Filtrer</button>
             </form>
 
+            {# Grille contenant tous les produits #}
             <div class="grille">
-               {% for produit in produits %}
+
+                {# On parcourt la liste des produits envoyés par le contrôleur #}
+                {% for produit in produits %}
+
+                    {# On affiche une carte pour chaque produit #}
                     {{ include('produit/_card.html.twig', {produit: produit}) }}
+
                 {% else %}
+
+                    {# Message affiché si aucun produit n'existe #}
                     <p>Aucun produit pour le moment.</p>
+
                 {% endfor %}
+
             </div>
         </div>
     </section>

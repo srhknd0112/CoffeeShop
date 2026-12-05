@@ -6,41 +6,52 @@
 {% block body %}
 
     {# ==================== SLIDER ==================== #}
-    <section class="slider">
+    <section class="slider swiper">
 
-        {% for slider in sliders %}
+        <div class="swiper-wrapper">
 
-            <div class="slide {% if loop.first %}active{% endif %}"
-                 style="background-image: linear-gradient(rgba(30, 18, 10, 0.55), rgba(30, 18, 10, 0.55)), url('{{ asset(loop.first ? 'images/cafés.jpeg' : 'images/imagefond.jpg') }}');">
+            {% for slider in sliders %}
 
-                <div class="container">
+                <div class="slide swiper-slide"
+                     style="background-image: linear-gradient(rgba(30, 18, 10, 0.55), rgba(30, 18, 10, 0.55)), url('{{ asset('images/cafe' ~ loop.index ~ '.jpg') }}');">
 
-                    <h1>{{ slider.title }}</h1>
-                    <p>{{ slider.content }}</p>
+                    <div class="container">
 
-                    {% if slider.buttonText and slider.buttonLink %}
-                        <a href="{{ slider.buttonLink }}" class="btn">
-                            {{ slider.buttonText }}
-                        </a>
-                    {% endif %}
+                        <h1>{{ slider.title }}</h1>
+                        <p>{{ slider.content }}</p>
+
+                        {% if slider.buttonText and slider.buttonLink %}
+                            <a href="{{ slider.buttonLink }}" class="btn">
+                                {{ slider.buttonText }}
+                            </a>
+                        {% endif %}
+
+                    </div>
 
                 </div>
 
-            </div>
+            {% else %}
 
-        {% else %}
+                <div class="slide swiper-slide"
+                     style="background-image: linear-gradient(rgba(30, 18, 10, 0.55), rgba(30, 18, 10, 0.55)), url('{{ asset('images/cafés.jpeg') }}');">
 
-            <div class="slide active"
-                 style="background-image: linear-gradient(rgba(30, 18, 10, 0.55), rgba(30, 18, 10, 0.55)), url('{{ asset('images/cafes.jpeg') }}');">
+                    <div class="container">
+                        <h1>Bienvenue chez Coffee Shop</h1>
+                        <p>Découvrez nos cafés.</p>
+                    </div>
 
-                <div class="container">
-                    <h1>Bienvenue chez Coffee Shop</h1>
-                    <p>Découvrez nos cafés.</p>
                 </div>
 
-            </div>
+            {% endfor %}
 
-        {% endfor %}
+        </div>
+
+        {# Flèches de navigation #}
+        <div class="swiper-button-prev">‹</div>
+        <div class="swiper-button-next">›</div>
+
+        {# Points de navigation #}
+        <div class="swiper-pagination"></div>
 
     </section>
 

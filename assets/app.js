@@ -2,43 +2,32 @@
 import './stimulus_bootstrap.js';
 import './styles/app.css';
 
-// On récupère toutes les diapositives du slider
-const slides = document.querySelectorAll('.slider .slide');
+import Swiper from 'swiper';
+import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 
-// On commence à la première diapositive
-let index = 0;
+const slider = document.querySelector('.slider');
 
-// Fonction pour afficher une diapositive
-function afficherSlide() {
+if (slider) {
+    new Swiper(slider, {
+        modules: [Autoplay, Pagination, Navigation],
+        slidesPerView: 1,
+        slidesPerGroup: 1,
+        spaceBetween: 0,
+        loop: true,
 
-    // On retire la classe active de toutes les diapositives
-    slides.forEach((slide) => {
-        slide.classList.remove('active');
+        autoplay: {
+            delay: 4000,
+            disableOnInteraction: false,
+        },
+
+        pagination: {
+            el: slider.querySelector('.swiper-pagination'),
+            clickable: true,
+        },
+
+        navigation: {
+            nextEl: slider.querySelector('.swiper-button-next'),
+            prevEl: slider.querySelector('.swiper-button-prev'),
+        },
     });
-
-    // On ajoute la classe active à la diapositive actuelle
-    slides[index].classList.add('active');
-}
-
-// On vérifie qu'il existe des diapositives
-if (slides.length > 0) {
-
-    // On affiche la première diapositive
-    afficherSlide();
-
-    // On change de diapositive toutes les 4 secondes
-    setInterval(() => {
-
-        // On passe à la diapositive suivante
-        index++;
-
-        // Si on arrive à la fin, on revient à la première
-        if (index >= slides.length) {
-            index = 0;
-        }
-
-        // On affiche la nouvelle diapositive
-        afficherSlide();
-
-    }, 4000);
 }

@@ -25,4 +25,10 @@ return [
     '@hotwired/turbo' => [
         'version' => '8.0.23',
     ],
+    'swiper' => [
+        'version' => '14.5.0',
+    ],
+    'swiper/modules' => [
+        'version' => '14.5.0',
+    ],
 ];

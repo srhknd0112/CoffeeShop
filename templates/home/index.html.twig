@@ -1,4 +1,5 @@
 
+{# Utilisation du modèle principal du site #}
 {% extends 'base.html.twig' %}
 
 {% block title %}Accueil - Coffee Shop{% endblock %}
@@ -8,18 +9,23 @@
     {# ==================== SLIDER ==================== #}
     <section class="slider swiper">
 
+        {# Conteneur des diapositives utilisé par Swiper #}
         <div class="swiper-wrapper">
 
+            {# Parcours des diapositives récupérées depuis le contrôleur #}
             {% for slider in sliders %}
 
+                {# Chaque diapositive utilise une image différente selon son numéro #}
                 <div class="slide swiper-slide"
                      style="background-image: linear-gradient(rgba(30, 18, 10, 0.55), rgba(30, 18, 10, 0.55)), url('{{ asset('images/cafe' ~ loop.index ~ '.jpg') }}');">
 
                     <div class="container">
 
+                        {# Affichage du titre et du texte de la diapositive #}
                         <h1>{{ slider.title }}</h1>
                         <p>{{ slider.content }}</p>
 
+                        {# Affichage du bouton uniquement si son texte et son lien existent #}
                         {% if slider.buttonText and slider.buttonLink %}
                             <a href="{{ slider.buttonLink }}" class="btn">
                                 {{ slider.buttonText }}
@@ -30,6 +36,7 @@
 
                 </div>
 
+            {# Contenu affiché si aucune diapositive n'est disponible #}
             {% else %}
 
                 <div class="slide swiper-slide"
@@ -50,7 +57,7 @@
         <div class="swiper-button-prev">‹</div>
         <div class="swiper-button-next">›</div>
 
-        {# Points de navigation #}
+        {# Points permettant de changer de diapositive #}
         <div class="swiper-pagination"></div>
 
     </section>
@@ -78,10 +85,13 @@
 
             <div class="grille">
 
+                {# Parcours et affichage des produits #}
                 {% for produit in produits %}
 
+                    {# Réutilisation du modèle d'affichage d'une carte produit #}
                     {{ include('produit/_card.html.twig', {produit: produit}) }}
 
+                {# Message affiché si aucun produit n'est disponible #}
                 {% else %}
 
                     <p>Aucun produit pour le moment.</p>
@@ -98,6 +108,7 @@
         <div class="container">
             <h2>Ils nous font confiance</h2>
 
+            {# Affichage des avis des clients #}
             <div class="grille">
 
                 <div class="avis">

@@ -5,61 +5,101 @@
 
 {% block body %}
 
-    <section>
-        <div class="container">
+<section>
+    <div class="container">
 
-            {# Titre de la page #}
-            <h2>Nos produits</h2>
+        <h2>Nos produits</h2>
 
-            {# Formulaire permettant de filtrer les produits #}
-            <form class="filtre" method="get" action="{{ path('app_produit') }}">
+        {# Formulaire des filtres #}
+        <form class="filtre" method="get" action="{{ path('app_produit') }}">
 
-                <div>
-                    <label for="marque">Marque</label>
-                    <select name="marque" id="marque">
-                        <option value="">Toutes</option>
-                        <option value="Lavazza">Lavazza</option>
-                        <option value="Illy">Illy</option>
-                        <option value="Malongo">Malongo</option>
-                    </select>
-                </div>
+            {# Filtre par marque #}
+            <div>
+                <label for="marque">Marque</label>
 
-                <div>
-                    <label for="categorie">Catégorie</label>
-                    <select name="categorie" id="categorie">
-                        <option value="">Toutes</option>
-                        <option value="Grains">Grains</option>
-                        <option value="Moulu">Moulu</option>
-                        <option value="Capsules">Capsules</option>
-                    </select>
-                </div>
+                <select name="marque" id="marque">
+                    <option value="">Toutes les marques</option>
 
-                <div>
-                    <label for="prix_max">Prix maximum (€)</label>
-                    <input type="number" name="prix_max" id="prix_max" min="0">
-                </div>
-
-                <button type="submit" class="btn">Filtrer</button>
-            </form>
-
-            {# Grille contenant tous les produits #}
-            <div class="grille">
-
-                {# On parcourt la liste des produits envoyés par le contrôleur #}
-                {% for produit in produits %}
-
-                    {# On affiche une carte pour chaque produit #}
-                    {{ include('produit/_card.html.twig', {produit: produit}) }}
-
-                {% else %}
-
-                    {# Message affiché si aucun produit n'existe #}
-                    <p>Aucun produit pour le moment.</p>
-
-                {% endfor %}
-
+                    {% for marque in marques %}
+                        <option
+                            value="{{ marque.name }}"
+                            {% if marqueSelectionnee == marque.name %}selected{% endif %}
+                        >
+                            {{ marque.name }}
+                        </option>
+                    {% endfor %}
+                </select>
             </div>
+
+            {# Filtre par catégorie #}
+            <div>
+                <label for="categorie">Catégorie</label>
+
+                <select name="categorie" id="categorie">
+                    <option value="">Toutes les catégories</option>
+
+                    {% for categorie in categories %}
+                        <option
+                            value="{{ categorie.name }}"
+                            {% if categorieSelectionnee == categorie.name %}selected{% endif %}
+                        >
+                            {{ categorie.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            {# Filtre par prix maximum #}
+            <div>
+                <label for="prix_max">Prix maximum (€)</label>
+
+                <input
+                    type="number"
+                    name="prix_max"
+                    id="prix_max"
+                    min="0"
+                    step="0.01"
+                    placeholder="Ex : 10"
+                    value="{{ prixMax }}"
+                >
+            </div>
+
+            {# Boutons #}
+            <button type="submit" class="btn">
+                Filtrer
+            </button>
+
+            <a href="{{ path('app_produit') }}" class="btn btn-reset">
+                Réinitialiser
+            </a>
+
+        </form>
+
+        {# Nombre de produits trouvés #}
+        <p class="resultat">
+            {{ produits|length }} produit(s) trouvé(s)
+        </p>
+
+        {# Affichage des produits #}
+        <div class="grille">
+
+            {% for produit in produits %}
+
+                {{ include('produit/_card.html.twig', {
+                    produit: produit
+                }) }}
+
+            {% else %}
+
+                <p class="aucun-produit">
+                    Aucun produit ne correspond à vos filtres.
+                </p>
+
+            {% endfor %}
+
         </div>
-    </section>
+
+    </div>
+</section>
 
 {% endblock %}

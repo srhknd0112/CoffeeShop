@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Product;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -23,7 +24,7 @@ class ProductRepository extends ServiceEntityRepository
         ?string $marque,
         ?string $categorie,
         ?float $prixMax
-    ): array {
+    ): QueryBuilder {
 
         $query = $this->createQueryBuilder('p')
             ->leftJoin('p.brand', 'b')
@@ -51,9 +52,6 @@ class ProductRepository extends ServiceEntityRepository
                 ->setParameter('prixMax', $prixMax);
         }
 
-        return $query
-            ->orderBy('p.name', 'ASC')
-            ->getQuery()
-            ->getResult();
+        return $query->orderBy('p.name', 'ASC');
     }
 }

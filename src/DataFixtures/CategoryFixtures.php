@@ -2,6 +2,7 @@
 
 namespace App\DataFixtures;
 
+
 use App\Entity\Category;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -18,11 +19,19 @@ class CategoryFixtures extends Fixture
     {
         foreach (self::NAMES as $index => $name) {
 
-            $category = new Category();
-            $category->setName($name);
+            // On vérifie si la catégorie existe déjà
+            $category = $manager->getRepository(Category::class)
+                ->findOneBy(['name' => $name]);
 
-            $manager->persist($category);
+            // Si elle n'existe pas, on la crée
+            if ($category === null) {
+                $category = new Category();
+                $category->setName($name);
 
+                $manager->persist($category);
+            }
+
+            // On garde une référence pour ProductFixtures
             $this->addReference('category-' . $index, $category);
         }
 

@@ -304,3 +304,189 @@ footer {
 footer p {
     margin: 4px 0;
 }
+
+
+
+
+/* =====================================
+   PAGINATION - COFFEESHOP
+===================================== */
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 55px auto 40px;
+}
+
+/* Navigation */
+.pagination-container nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Liste des pages */
+.pagination-container ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Tous les liens et numéros */
+.pagination-container li a,
+.pagination-container li span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 42px;
+    height: 48px;
+    padding: 0 14px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    color: #806858;
+    font-size: 19px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+/* Numéro de la page actuelle */
+.pagination-container li.active span,
+.pagination-container li.active a {
+    background: #5C4033;
+    color: #FFFFFF;
+}
+
+/* Survol des numéros */
+.pagination-container li a:hover {
+    background: #E8DCD1;
+    color: #5C4033;
+}
+
+/* Bouton Précédent et Suivant */
+.pagination-container li:first-child a,
+.pagination-container li:last-child a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: auto;
+    padding: 0 10px;
+    background: transparent;
+    border: none;
+    color: #5C4033;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+/* Survol des boutons précédent et suivant */
+.pagination-container li:first-child a:hover,
+.pagination-container li:last-child a:hover {
+    background: transparent;
+    color: #A88973;
+}
+
+/* Boutons désactivés */
+.pagination-container li.disabled,
+.pagination-container li.disabled a,
+.pagination-container li.disabled span {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Points de suspension */
+.pagination-container li span {
+    color: #806858;
+}
+
+
+/* ADMINISTRATION - CONTACTS */
+
+.admin-section {
+    padding: 70px 0 90px;
+    min-height: 65vh;
+    background: #F8F4F0;
+}
+
+.admin-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.admin-subtitle {
+    color: #A88973;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-header h1 {
+    color: #5C4033;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.admin-header p {
+    color: #806858;
+    font-size: 15px;
+}
+
+.admin-table-container {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 25px rgba(92, 64, 51, 0.08);
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table thead {
+    background: #5C4033;
+    color: #FFFFFF;
+}
+
+.admin-table th {
+    padding: 18px 15px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 18px 15px;
+    color: #5C4033;
+    font-size: 14px;
+    border-bottom: 1px solid #EEE5DE;
+}
+
+.admin-table tbody tr:hover {
+    background: #F8F4F0;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table .empty-message {
+    text-align: center;
+    padding: 35px;
+    color: #A88973;
+    font-style: italic;
+}
+

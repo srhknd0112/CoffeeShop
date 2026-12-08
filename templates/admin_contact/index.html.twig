@@ -1,0 +1,54 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - Contacts{% endblock %}
+
+{% block body %}
+
+<section class="admin-section">
+    <div class="container">
+
+        <div class="admin-header">
+            <span class="admin-subtitle">COFFEE SHOP</span>
+            <h1>Demandes de contact</h1>
+            <p>Retrouvez ici toutes les demandes envoyées par vos clients.</p>
+        </div>
+
+        <div class="admin-table-container">
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for contact in contacts %}
+                        <tr>
+                            <td>{{ contact.lastName }}</td>
+                            <td>{{ contact.firstName }}</td>
+                            <td>{{ contact.email }}</td>
+                            <td>{{ contact.phone }}</td>
+                            <td>{{ contact.message }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Aucune demande de contact pour le moment.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

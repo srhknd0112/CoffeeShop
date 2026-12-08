@@ -9,6 +9,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\UX\Pagination\PaginatorInterface;
 
 final class ProduitController extends AbstractController
 {
@@ -17,7 +18,8 @@ final class ProduitController extends AbstractController
         Request $request,
         ProductRepository $productRepository,
         BrandRepository $brandRepository,
-        CategoryRepository $categoryRepository
+        CategoryRepository $categoryRepository,
+        PaginatorInterface $paginator
     ): Response {
 
         // Récupération des valeurs des filtres
@@ -34,10 +36,17 @@ final class ProduitController extends AbstractController
         }
 
         // Récupération des produits filtrés
-        $produits = $productRepository->findWithFilters(
+        $query = $productRepository->findWithFilters(
             $marque,
             $categorie,
             $prixMax
+        );
+
+        // Création de la pagination
+        $produits = $paginator->paginate(
+            $query,
+            $request->query->getInt('page', 1),
+            10
         );
 
         // Récupération des marques et catégories

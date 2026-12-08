@@ -75,11 +75,6 @@
 
         </form>
 
-        {# Nombre de produits trouvés #}
-        <p class="resultat">
-            {{ produits|length }} produit(s) trouvé(s)
-        </p>
-
         {# Affichage des produits #}
         <div class="grille">
 
@@ -97,6 +92,11 @@
 
             {% endfor %}
 
+        </div>
+
+        {# Pagination Symfony UX #}
+        <div class="pagination-container">
+            {{ ux_pagination(produits) }}
         </div>
 
     </div>

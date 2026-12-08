@@ -18,12 +18,18 @@ class BrandFixtures extends Fixture
     {
         foreach (self::NAMES as $index => $name) {
 
-            $brand = new Brand();
-            $brand->setName($name);
+            // Vérifier si la marque existe déjà
+            $brand = $manager->getRepository(Brand::class)
+                ->findOneBy(['name' => $name]);
 
-            $manager->persist($brand);
+            if ($brand === null) {
+                $brand = new Brand();
+                $brand->setName($name);
 
-            // On garde une référence
+                $manager->persist($brand);
+            }
+
+            // Garder la référence de la marque
             $this->addReference('brand-' . $index, $brand);
         }
 

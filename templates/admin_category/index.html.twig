@@ -1,0 +1,48 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - Catégories{% endblock %}
+
+{% block body %}
+
+<section class="admin-section">
+    <div class="container">
+
+        <div class="admin-header">
+            <span class="admin-subtitle">COFFEE SHOP</span>
+            <h1>Gestion des catégories</h1>
+            <p>Retrouvez toutes les catégories et leurs produits associés.</p>
+        </div>
+
+        <div class="admin-table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom de la catégorie</th>
+                        <th>Nombre de produits</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for category in categories %}
+                        <tr>
+                            <td>{{ category.id }}</td>
+                            <td>{{ category.name }}</td>
+                            <td>{{ category.products|length }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="3" class="empty-message">
+                                Aucune catégorie enregistrée.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

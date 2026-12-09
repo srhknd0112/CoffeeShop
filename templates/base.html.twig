@@ -31,10 +31,22 @@
             {# Menu de navigation du site #}
             <nav>
                 <ul>
-                    <li><a href="{{ path('app_home') }}">Accueil</a></li>
-                    <li><a href="{{ path('app_produit') }}">Nos produits</a></li>
-                    <li><a href="{{ path('app_contact') }}">Nous contacter</a></li>
-                    <li><a href="{{ path('app_admin_contact') }}">Administration</a></li>
+                    <li>
+                        <a href="{{ path('app_home') }}">Accueil</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ path('app_produit') }}">Nos produits</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ path('app_contact') }}">Nous contacter</a>
+                    </li>
+
+                    {# Accès au tableau de bord de l'administration #}
+                    <li>
+                        <a href="{{ path('app_admin') }}">Administration</a>
+                    </li>
                 </ul>
             </nav>
 

@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - Coffee Shop{% endblock %}
+
+{% block body %}
+
+<section class="admin-section">
+    <div class="container">
+
+        <div class="admin-header">
+            <span class="admin-subtitle">COFFEE SHOP</span>
+            <h1>Administration</h1>
+            <p>Bienvenue dans votre espace de gestion.</p>
+        </div>
+
+        <div class="admin-dashboard">
+
+            {# Demandes de contact #}
+            <a href="{{ path('app_admin_contact') }}" class="admin-card">
+                <h2>Demandes de contact</h2>
+                <p>Consulter les messages envoyés par les clients.</p>
+                <span>Accéder à la liste →</span>
+            </a>
+
+            {# Sliders #}
+            <a href="{{ path('app_admin_slider') }}" class="admin-card">
+                <h2>Sliders</h2>
+                <p>Consulter les diapositives de la page d'accueil.</p>
+                <span>Accéder à la liste →</span>
+            </a>
+
+            {# Produits #}
+            <a href="{{ path('app_admin_product') }}" class="admin-card">
+                <h2>Produits</h2>
+                <p>Consulter tous les produits du Coffee Shop.</p>
+                <span>Accéder à la liste →</span>
+            </a>
+
+            {# Marques #}
+            <a href="{{ path('app_admin_brand') }}" class="admin-card">
+                <h2>Marques</h2>
+                <p>Consulter les marques et le nombre de produits associés.</p>
+                <span>Accéder à la liste →</span>
+            </a>
+
+            {# Catégories #}
+            <a href="{{ path('app_admin_category') }}" class="admin-card">
+                <h2>Catégories</h2>
+                <p>Consulter les catégories et le nombre de produits associés.</p>
+                <span>Accéder à la liste →</span>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

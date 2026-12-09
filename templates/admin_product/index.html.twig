@@ -1,0 +1,68 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - Produits{% endblock %}
+
+{% block body %}
+
+<section class="admin-section">
+    <div class="container">
+
+        <div class="admin-header">
+            <span class="admin-subtitle">COFFEE SHOP</span>
+            <h1>Gestion des produits</h1>
+            <p>Retrouvez ici tous les produits de votre boutique.</p>
+        </div>
+
+        <div class="admin-table-container">
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Prix</th>
+                        <th>Note</th>
+                        <th>Famille</th>
+                        <th>Pays</th>
+                        <th>Marque</th>
+                        <th>Catégorie</th>
+                        <th>Best-seller</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for product in products %}
+                        <tr>
+                            <td>{{ product.id }}</td>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.price }} €</td>
+                            <td>{{ product.note }}</td>
+                            <td>{{ product.family }}</td>
+                            <td>{{ product.country }}</td>
+                            <td>{{ product.brand.name }}</td>
+                            <td>{{ product.category.name }}</td>
+                            <td>
+                                {% if product.bestSeller %}
+                                    Oui
+                                {% else %}
+                                    Non
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="9" class="empty-message">
+                                Aucun produit enregistré.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - Sliders{% endblock %}
+
+{% block body %}
+
+<section class="admin-section">
+    <div class="container">
+
+        <div class="admin-header">
+            <span class="admin-subtitle">COFFEE SHOP</span>
+            <h1>Gestion des sliders</h1>
+            <p>Retrouvez ici tous les sliders de votre page d'accueil.</p>
+        </div>
+
+        <div class="admin-table-container">
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Titre</th>
+                        <th>Contenu</th>
+                        <th>Texte du bouton</th>
+                        <th>Lien du bouton</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for slider in sliders %}
+                        <tr>
+                            <td>{{ slider.id }}</td>
+                            <td>{{ slider.title }}</td>
+                            <td>{{ slider.content }}</td>
+                            <td>{{ slider.buttonText ?? '-' }}</td>
+                            <td>{{ slider.buttonLink ?? '-' }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Aucun slider enregistré.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

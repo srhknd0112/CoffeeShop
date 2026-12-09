@@ -12,6 +12,11 @@
             <span class="admin-subtitle">COFFEE SHOP</span>
             <h1>Gestion des marques</h1>
             <p>Retrouvez toutes les marques et leurs produits associés.</p>
+
+            {# Bouton pour ajouter une marque #}
+            <a href="{{ path('app_admin_brand_ajouter') }}" class="btn">
+                Ajouter une marque
+            </a>
         </div>
 
         <div class="admin-table-container">
@@ -21,6 +26,7 @@
                         <th>ID</th>
                         <th>Nom de la marque</th>
                         <th>Nombre de produits</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -30,10 +36,31 @@
                             <td>{{ brand.id }}</td>
                             <td>{{ brand.name }}</td>
                             <td>{{ brand.products|length }}</td>
+
+                            <td>
+                                {# Modifier la marque #}
+                                <a href="{{ path('app_admin_brand_modifier', {'id': brand.id}) }}">
+                                    Modifier
+                                </a>
+
+                                {# Supprimer la marque #}
+                                <form method="POST"
+                                      action="{{ path('app_admin_brand_supprimer', {'id': brand.id}) }}"
+                                      onsubmit="return confirm('Voulez-vous vraiment supprimer cette marque ?');">
+
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token('supprimer' ~ brand.id) }}">
+
+                                    <button type="submit" class="btn">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </td>
                         </tr>
                     {% else %}
                         <tr>
-                            <td colspan="3" class="empty-message">
+                            <td colspan="4" class="empty-message">
                                 Aucune marque enregistrée.
                             </td>
                         </tr>

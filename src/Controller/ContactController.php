@@ -3,13 +3,13 @@
 namespace App\Controller;
 
 use App\Entity\Contact;
+use App\Form\ContactType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 final class ContactController extends AbstractController
 {
@@ -17,51 +17,31 @@ final class ContactController extends AbstractController
     public function index(
         Request $request,
         EntityManagerInterface $manager,
-        ValidatorInterface $validator,
         HttpClientInterface $client
     ): Response {
 
-        // Si le formulaire est envoyé
-        if ($request->isMethod('POST')) {
+        // Création d'un nouveau contact
+        $contact = new Contact();
 
-            // Récupération des informations du formulaire
-            $nom = trim((string) $request->request->get('nom', ''));
-            $prenom = trim((string) $request->request->get('prenom', ''));
-            $email = trim((string) $request->request->get('email', ''));
-            $telephone = trim((string) $request->request->get('telephone', ''));
-            $message = trim((string) $request->request->get('message', ''));
+        // Création du formulaire à partir de ContactType
+        $form = $this->createForm(ContactType::class, $contact);
 
-            // Vérification des champs obligatoires
-            if ($nom === '' || $prenom === '' || $message === '') {
-                $this->addFlash('error', 'Veuillez remplir les champs obligatoires.');
-                return $this->redirectToRoute('app_contact');
-            }
+        // Récupération et traitement des données envoyées
+        $form->handleRequest($request);
 
-            // Il faut au moins un email ou un téléphone
-            if ($email === '' && $telephone === '') {
-                $this->addFlash('error', 'Veuillez renseigner un email ou un téléphone.');
-                return $this->redirectToRoute('app_contact');
-            }
+        // Vérification de l'envoi et de la validité du formulaire
+        if ($form->isSubmitted() && $form->isValid()) {
 
-            // Création du contact
-            $contact = new Contact();
-            $contact->setLastName($nom);
-            $contact->setFirstName($prenom);
-            $contact->setEmail($email ?: null);
-            $contact->setPhone($telephone ?: null);
-            $contact->setMessage($message);
-
-            // Vérification des contraintes de validation
-            $erreurs = $validator->validate($contact);
-
-            if (count($erreurs) > 0) {
-                $this->addFlash('error', 'Les informations saisies sont invalides.');
-                return $this->redirectToRoute('app_contact');
-            }
-
-            // Enregistrement dans la base de données
+            // Enregistrement du contact dans la base de données
             $manager->persist($contact);
             $manager->flush();
+
+            // Récupération des informations du contact
+            $nom = $contact->getLastName();
+            $prenom = $contact->getFirstName();
+            $email = $contact->getEmail() ?? '';
+            $telephone = $contact->getPhone() ?? '';
+            $message = $contact->getMessage();
 
             // Envoi du message par Formspree
             try {
@@ -87,10 +67,13 @@ final class ContactController extends AbstractController
                 $this->addFlash('error', 'Votre message est enregistré, mais son envoi par email a échoué.');
             }
 
+            // Redirection après l'envoi du formulaire
             return $this->redirectToRoute('app_contact');
         }
 
-        // Affichage de la page
-        return $this->render('contact/index.html.twig');
+        // Affichage de la page avec le formulaire
+        return $this->render('contact/index.html.twig', [
+            'form' => $form->createView(),
+        ]);
     }
 }

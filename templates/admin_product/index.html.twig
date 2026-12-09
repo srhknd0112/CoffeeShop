@@ -12,7 +12,19 @@
             <span class="admin-subtitle">COFFEE SHOP</span>
             <h1>Gestion des produits</h1>
             <p>Retrouvez ici tous les produits de votre boutique.</p>
+
+            {# Bouton ajouter #}
+            <a href="{{ path('app_admin_product_ajouter') }}" class="btn">
+                + Ajouter un produit
+            </a>
         </div>
+
+        {# Messages de confirmation #}
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
 
         <div class="admin-table-container">
 
@@ -28,6 +40,7 @@
                         <th>Marque</th>
                         <th>Catégorie</th>
                         <th>Best-seller</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -42,6 +55,7 @@
                             <td>{{ product.country }}</td>
                             <td>{{ product.brand.name }}</td>
                             <td>{{ product.category.name }}</td>
+
                             <td>
                                 {% if product.bestSeller %}
                                     Oui
@@ -49,10 +63,33 @@
                                     Non
                                 {% endif %}
                             </td>
+
+                            <td>
+                                {# Bouton modifier #}
+                                <a href="{{ path('app_admin_product_modifier', {'id': product.id}) }}">
+                                    Modifier
+                                </a>
+
+                                {# Bouton supprimer #}
+                                <form method="post"
+                                      action="{{ path('app_admin_product_supprimer', {'id': product.id}) }}"
+                                      onsubmit="return confirm('Voulez-vous vraiment supprimer ce produit ?');"
+                                      style="display: inline-block;">
+
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token('supprimer' ~ product.id) }}">
+
+                                    <button type="submit" class="btn-delete">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </td>
                         </tr>
+
                     {% else %}
                         <tr>
-                            <td colspan="9" class="empty-message">
+                            <td colspan="10" class="empty-message">
                                 Aucun produit enregistré.
                             </td>
                         </tr>

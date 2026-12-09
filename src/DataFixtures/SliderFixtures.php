@@ -15,19 +15,19 @@ class SliderFixtures extends Fixture
                 'title' => 'Bienvenue chez Coffee Shop',
                 'content' => 'Découvrez notre sélection de cafés de qualité.',
                 'buttonText' => 'Découvrir nos cafés',
-                'buttonLink' => '/produit'
+                'buttonLink' => '/product'
             ],
             [
                 'title' => 'Un café pour chaque moment',
                 'content' => 'Profitez de cafés aux saveurs uniques.',
                 'buttonText' => 'Voir nos produits',
-                'buttonLink' => '/produit'
+                'buttonLink' => '/product'
             ],
             [
                 'title' => 'Nos cafés vous attendent',
                 'content' => 'Découvrez nos meilleures ventes et nos nouveautés.',
                 'buttonText' => 'Découvrir',
-                'buttonLink' => '/produit'
+                'buttonLink' => '/product'
             ],
         ];
 

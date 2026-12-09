@@ -12,6 +12,11 @@
             <span class="admin-subtitle">COFFEE SHOP</span>
             <h1>Gestion des sliders</h1>
             <p>Retrouvez ici tous les sliders de votre page d'accueil.</p>
+
+            {# Bouton pour ajouter un slider #}
+            <a href="{{ path('app_admin_slider_ajouter') }}" class="btn">
+                Ajouter un slider
+            </a>
         </div>
 
         <div class="admin-table-container">
@@ -24,6 +29,7 @@
                         <th>Contenu</th>
                         <th>Texte du bouton</th>
                         <th>Lien du bouton</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -35,10 +41,30 @@
                             <td>{{ slider.content }}</td>
                             <td>{{ slider.buttonText ?? '-' }}</td>
                             <td>{{ slider.buttonLink ?? '-' }}</td>
+
+                            <td>
+                                {# Modifier le slider #}
+                                <a href="{{ path('app_admin_slider_modifier', {'id': slider.id}) }}">
+                                    Modifier
+                                </a>
+
+                                {# Supprimer le slider #}
+                                <form method="POST"
+                                      action="{{ path('app_admin_slider_supprimer', {'id': slider.id}) }}"
+                                      onsubmit="return confirm('Voulez-vous vraiment supprimer ce slider ?');">
+
+                                    <input type="hidden" name="_token"
+                                           value="{{ csrf_token('supprimer' ~ slider.id) }}">
+
+                                    <button type="submit" class="btn">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </td>
                         </tr>
                     {% else %}
                         <tr>
-                            <td colspan="5" class="empty-message">
+                            <td colspan="6" class="empty-message">
                                 Aucun slider enregistré.
                             </td>
                         </tr>

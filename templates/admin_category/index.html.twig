@@ -12,7 +12,26 @@
             <span class="admin-subtitle">COFFEE SHOP</span>
             <h1>Gestion des catégories</h1>
             <p>Retrouvez toutes les catégories et leurs produits associés.</p>
+
+            {# Bouton pour ajouter une catégorie #}
+            <a href="{{ path('app_admin_category_ajouter') }}" class="btn">
+                + Ajouter une catégorie
+            </a>
         </div>
+
+        {# Messages de confirmation #}
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {# Messages d'erreur #}
+        {% for message in app.flashes('error') %}
+            <div class="alert alert-danger">
+                {{ message }}
+            </div>
+        {% endfor %}
 
         <div class="admin-table-container">
             <table class="admin-table">
@@ -21,6 +40,7 @@
                         <th>ID</th>
                         <th>Nom de la catégorie</th>
                         <th>Nombre de produits</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -30,10 +50,33 @@
                             <td>{{ category.id }}</td>
                             <td>{{ category.name }}</td>
                             <td>{{ category.products|length }}</td>
+
+                            <td>
+                                {# Modifier la catégorie #}
+                                <a href="{{ path('app_admin_category_modifier', {'id': category.id}) }}">
+                                    Modifier
+                                </a>
+
+                                {# Supprimer la catégorie #}
+                                <form method="post"
+                                      action="{{ path('app_admin_category_supprimer', {'id': category.id}) }}"
+                                      onsubmit="return confirm('Voulez-vous vraiment supprimer cette catégorie ?');"
+                                      style="display: inline-block;">
+
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token('supprimer' ~ category.id) }}">
+
+                                    <button type="submit" class="btn-delete">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </td>
                         </tr>
+
                     {% else %}
                         <tr>
-                            <td colspan="3" class="empty-message">
+                            <td colspan="4" class="empty-message">
                                 Aucune catégorie enregistrée.
                             </td>
                         </tr>

@@ -1,0 +1,75 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+
+<section class="slider-form-section">
+    <div class="slider-form-container">
+
+        <div class="slider-form-header">
+            <h1>{{ titre }}</h1>
+            <p>Renseignez les informations du produit.</p>
+        </div>
+
+        <div class="slider-form-card">
+
+            {{ form_start(form, {'attr': {'class': 'slider-form'}}) }}
+
+                <div class="slider-form-field">
+                    {{ form_row(form.name) }}
+                </div>
+
+                <div class="slider-form-field">
+                    {{ form_row(form.description) }}
+                </div>
+
+                <div class="slider-form-field">
+                    {{ form_row(form.price) }}
+                </div>
+
+                <div class="slider-form-field">
+                    {{ form_row(form.note) }}
+                </div>
+
+                <div class="slider-form-field">
+                    {{ form_row(form.family) }}
+                </div>
+
+                <div class="slider-form-field">
+                    {{ form_row(form.country) }}
+                </div>
+
+                <div class="slider-form-field">
+                    {{ form_row(form.brand) }}
+                </div>
+
+                <div class="slider-form-field">
+                    {{ form_row(form.category) }}
+                </div>
+
+                <div class="slider-form-field">
+                    {{ form_row(form.best_seller) }}
+                </div>
+
+                <div class="slider-form-actions">
+
+                    <a href="{{ path('app_admin_product') }}" class="slider-btn-cancel">
+                        Annuler
+                    </a>
+
+                    <button type="submit" class="slider-btn-save">
+                        Enregistrer
+                    </button>
+
+                </div>
+
+            {{ form_end(form) }}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

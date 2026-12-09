@@ -1,0 +1,54 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }} - Coffee Shop{% endblock %}
+
+{% block body %}
+
+<section class="slider-form-section">
+    <div class="slider-form-container">
+
+        <div class="slider-form-header">
+            <span>COFFEE SHOP</span>
+            <h1>{{ titre }}</h1>
+            <p>Complétez les informations de votre slider.</p>
+        </div>
+
+        <div class="slider-form-card">
+
+            {{ form_start(form, {'attr': {'class': 'slider-form'}}) }}
+
+                <div class="slider-form-field">
+                    {{ form_row(form.title) }}
+                </div>
+
+                <div class="slider-form-field">
+                    {{ form_row(form.content) }}
+                </div>
+
+                <div class="slider-form-field">
+                    {{ form_row(form.button_text) }}
+                </div>
+
+                <div class="slider-form-field">
+                    {{ form_row(form.button_link) }}
+                </div>
+
+                <div class="slider-form-actions">
+                    <a href="{{ path('app_admin_slider') }}" class="slider-btn-cancel">
+                        Annuler
+                    </a>
+
+                    <button type="submit" class="slider-btn-save">
+                        Enregistrer
+                    </button>
+                </div>
+
+            {{ form_end(form) }}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

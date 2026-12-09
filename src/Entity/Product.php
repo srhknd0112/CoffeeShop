@@ -5,9 +5,12 @@ namespace App\Entity;
 use App\Repository\ProductRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
 #[ORM\UniqueConstraint(name: 'unique_product_name', columns: ['name'])]
+#[UniqueEntity(fields: ['name'], message: 'Ce produit existe déjà.')]
 class Product
 {
     #[ORM\Id]
@@ -16,32 +19,42 @@ class Product
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le nom du produit est obligatoire.')] // Nom obligatoire
+    #[Assert\Length(max: 255, maxMessage: 'Le nom ne doit pas dépasser 255 caractères.')] // 255 caractères maximum
     private ?string $name = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: 'La description est obligatoire.')] // Description obligatoire
+    #[Assert\Length(max: 1000, maxMessage: 'La description ne doit pas dépasser 1000 caractères.')] // 1000 caractères maximum
     private ?string $description = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: 'Le prix est obligatoire.')] // Prix obligatoire
     private ?float $price = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: 'La note est obligatoire.')] // Note obligatoire
     private ?float $note = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'La famille est obligatoire.')] // Famille obligatoire
     private ?string $family = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le pays est obligatoire.')] // Pays obligatoire
     private ?string $country = null;
 
     #[ORM\Column]
-    private ?bool $best_seller = null;
+    private ?bool $best_seller = false;
 
     #[ORM\ManyToOne(inversedBy: 'products')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull(message: 'La marque est obligatoire.')] // Marque obligatoire
     private ?Brand $brand = null;
 
     #[ORM\ManyToOne(inversedBy: 'products')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull(message: 'La catégorie est obligatoire.')] // Catégorie obligatoire
     private ?Category $category = null;
 
     public function getId(): ?int
